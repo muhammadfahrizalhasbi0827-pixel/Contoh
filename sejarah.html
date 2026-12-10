@@ -117,66 +117,12 @@
       border: 0;
     }
 
-    .button-group {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
+    .embed-form iframe {
+      height: 850px;
     }
 
-    .btn {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.1rem 1.25rem;
-      border-radius: 18px;
-      text-decoration: none;
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: #f4f9fb;
-      border: 2px solid #e2eef2;
-      transition: all 0.3s ease;
-    }
-
-    .btn-icon {
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      transition: transform 0.3s ease;
-    }
-
-    .btn-primary .btn-icon {
-      background: linear-gradient(135deg, var(--teal), #0d9488);
-    }
-
-    .btn-secondary .btn-icon {
-      background: linear-gradient(135deg, var(--coral), #f0562f);
-    }
-
-    .btn:hover {
-      background: white;
-      border-color: var(--teal);
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(20, 184, 166, 0.18);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--coral);
-      box-shadow: 0 14px 28px rgba(255, 122, 89, 0.2);
-    }
-
-    .btn:hover .btn-icon {
-      transform: rotate(-8deg) scale(1.08);
-    }
-
-    .btn.disabled {
-      opacity: 0.5;
-      pointer-events: none;
+    .embed-sheet iframe {
+      height: 500px;
     }
 
     .embed-looker iframe {
@@ -242,10 +188,11 @@
         border-radius: 20px;
       }
 
-      .button-group {
-        grid-template-columns: 1fr;
+      .embed-form iframe {
+        height: 720px;
       }
 
+      .embed-sheet iframe,
       .embed-looker iframe {
         height: 400px;
       }
@@ -261,20 +208,20 @@
 
     <a class="back-home" href="index.html">&larr; Kembali ke Beranda</a>
 
-    <!-- Tombol Google Form & Google Sheets -->
+    <!-- Google Form -->
     <section class="card">
-      <h2 class="section-title">Sejarah Kelompok</h2>
-      <p class="section-desc">Pilih layanan berikut untuk mengisi atau melihat data sejarah kelompok.</p>
-      <div class="button-group">
-        <a class="btn btn-primary" id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfXxIK_W_kXRbrFN3FRklhAyrNcH8woy-oqx13i-5mbBzbP9A/viewform?usp=header" target="_blank" rel="noopener">
-          <span class="btn-icon">📝</span>
-          Form Sejarah Kelompok
-        </a>
-        <a class="btn btn-secondary" id="sheetLink" href="#" target="_blank" rel="noopener">
-          <span class="btn-icon">📊</span>
-          Data Sejarah Kelompok
-        </a>
-      </div>
+      <h2 class="section-title">Form Sejarah Kelompok</h2>
+      <p class="section-desc">Isi formulir berikut untuk menambahkan atau memperbarui data sejarah kelompok.</p>
+      <div class="embed-box embed-form" id="formBox"></div>
+      <a class="open-link hidden" id="formLink" href="#" target="_blank" rel="noopener">Buka formulir di tab baru</a>
+    </section>
+
+    <!-- Google Sheets -->
+    <section class="card">
+      <h2 class="section-title">Data Sejarah Kelompok</h2>
+      <p class="section-desc">Rekap data sejarah kelompok yang tersimpan di Google Sheets.</p>
+      <div class="embed-box embed-sheet" id="sheetBox"></div>
+      <a class="open-link alt hidden" id="sheetLink" href="#" target="_blank" rel="noopener">Buka spreadsheet di tab baru</a>
     </section>
 
     <!-- Looker Studio -->
@@ -289,13 +236,19 @@
   <script>
     /* ==========================================================
        ISI LINK DI BAWAH INI
-       - FORM_OPEN    : link Google Form (forms.gle/... atau .../viewform)
-       - SHEET_OPEN   : link Google Sheets (.../edit?usp=sharing)
+       - FORM_EMBED   : Google Form > Kirim > <> Sematkan HTML > salin isi src
+                        (berbentuk .../viewform?embedded=true)
+       - FORM_OPEN    : link biasa form (forms.gle/... atau .../viewform)
+       - SHEET_EMBED  : Google Sheets > File > Bagikan > Publikasikan ke web
+                        > Sematkan, salin isi src (.../pubhtml?widget=true&headers=false)
+       - SHEET_OPEN   : link biasa spreadsheet (.../edit?usp=sharing)
        - LOOKER_EMBED : Looker Studio > Bagikan > Sematkan laporan,
                         salin isi src (.../embed/reporting/...)
        ========================================================== */
     const CONFIG = {
+      FORM_EMBED:   "",
       FORM_OPEN:    "",
+      SHEET_EMBED:  "",
       SHEET_OPEN:   "",
       LOOKER_EMBED: ""
     };
@@ -315,15 +268,14 @@
     }
 
     function setLink(linkId, url) {
+      if (!url) return;
       const a = document.getElementById(linkId);
-      if (!url) {
-        a.classList.add("disabled");
-        a.title = "Link belum diatur";
-        return;
-      }
       a.href = url;
+      a.classList.remove("hidden");
     }
 
+    mount("formBox", CONFIG.FORM_EMBED, "Formulir Sejarah Kelompok");
+    mount("sheetBox", CONFIG.SHEET_EMBED, "Data Sejarah Kelompok");
     mount("lookerBox", CONFIG.LOOKER_EMBED, "Dashboard Sejarah Kelompok");
 
     setLink("formLink", CONFIG.FORM_OPEN);
