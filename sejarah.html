@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sejarah Kelompok - POKDAKAN</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -98,13 +99,89 @@
     }
 
     .section-desc {
-      margin: 1rem 0 1.25rem;
+      margin: 1rem 0 1.5rem;
       color: var(--muted);
       font-size: 0.95rem;
     }
 
+    /* ===== Tombol Form & Sheets ===== */
+    .button-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #f4f9fb;
+      border: 2px solid #e2eef2;
+      transition: all 0.3s ease;
+    }
+
+    .btn::after {
+      content: "\f061";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .btn i {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-form i {
+      background: linear-gradient(135deg, var(--teal), #0d9488);
+    }
+
+    .btn-sheet i {
+      background: linear-gradient(135deg, var(--coral), #f0562f);
+    }
+
+    .btn:hover {
+      background: white;
+      border-color: var(--teal);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(20, 184, 166, 0.18);
+    }
+
+    .btn-sheet:hover {
+      border-color: var(--coral);
+      box-shadow: 0 14px 28px rgba(255, 122, 89, 0.2);
+    }
+
+    .btn:hover i {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .btn:hover::after {
+      transform: translateX(4px);
+      color: var(--navy);
+    }
+
+    /* ===== Dashboard Looker Studio ===== */
     .embed-box {
       width: 100%;
+      margin-top: 1.5rem;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid #e2eef2;
@@ -114,62 +191,13 @@
     .embed-box iframe {
       display: block;
       width: 100%;
+      height: 500px;
       border: 0;
-    }
-
-    .embed-form iframe {
-      height: 850px;
-    }
-
-    .embed-sheet iframe {
-      height: 500px;
-    }
-
-    .embed-looker iframe {
-      height: 500px;
-    }
-
-    .empty-msg {
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .open-link {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      background: var(--teal);
-      color: white;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .open-link.alt {
-      background: var(--coral);
-    }
-
-    .open-link:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(20, 184, 166, 0.35);
-    }
-
-    .open-link.alt:hover {
-      box-shadow: 0 8px 18px rgba(255, 122, 89, 0.4);
-    }
-
-    .open-link.hidden {
-      display: none;
     }
 
     .note {
       display: inline-block;
       margin-top: 1rem;
-      margin-left: 0.5rem;
       padding: 0.4rem 1rem;
       border-radius: 999px;
       background: #effcf9;
@@ -178,62 +206,7 @@
       font-weight: 500;
     }
 
-    .btn-group {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-
-    .big-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: 18px;
-      color: white;
-      font-size: 1.02rem;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .big-btn-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .big-btn-form {
-      background: linear-gradient(135deg, var(--teal), #0d9488);
-    }
-
-    .big-btn-sheet {
-      background: linear-gradient(135deg, var(--coral), #f0562f);
-    }
-
-    .big-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(11, 37, 69, 0.2);
-    }
-
-    .big-btn.disabled {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
     @media (max-width: 768px) {
-      .btn-group {
-        grid-template-columns: 1fr;
-      }
-
       body {
         padding: 1rem 0.75rem;
       }
@@ -243,17 +216,12 @@
         border-radius: 20px;
       }
 
-      .embed-form iframe {
-        height: 720px;
+      .button-group {
+        grid-template-columns: 1fr;
       }
 
-      .embed-sheet iframe,
-      .embed-looker iframe {
+      .embed-box iframe {
         height: 400px;
-      }
-
-      .note {
-        margin-left: 0;
       }
     }
   </style>
@@ -263,73 +231,39 @@
 
     <a class="back-home" href="index.html">&larr; Kembali ke Beranda</a>
 
-    <!-- Tombol Form & Sheets -->
+    <!-- Tombol Google Form & Google Sheets -->
     <section class="card">
       <h2 class="section-title">Sejarah Kelompok</h2>
-      <p class="section-desc">Pilih salah satu layanan di bawah ini untuk mengisi atau melihat data sejarah kelompok.</p>
-      <div class="btn-group">
-        <a class="big-btn big-btn-form" id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfXxIK_W_kXRbrFN3FRklhAyrNcH8woy-oqx13i-5mbBzbP9A/viewform?usp=header" target="_blank" rel="noopener">
-          <span class="big-btn-icon">&#9998;</span>
-          <span>Isi Form Sejarah</span>
+      <p class="section-desc">Silakan pilih layanan yang tersedia untuk melanjutkan.</p>
+      <div class="button-group">
+        <!-- TEMPEL LINK GOOGLE FORM DI href BAWAH INI -->
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXxIK_W_kXRbrFN3FRklhAyrNcH8woy-oqx13i-5mbBzbP9A/viewform?usp=header" class="btn btn-form" target="_blank" rel="noopener">
+          <i class="fa-solid fa-pen-to-square"></i>
+          Isi Form Sejarah
         </a>
-        <a class="big-btn big-btn-sheet" id="sheetLink" href="#" target="_blank" rel="noopener">
-          <span class="big-btn-icon">&#9638;</span>
-          <span>Lihat Data Sejarah (Sheets)</span>
+        <!-- TEMPEL LINK GOOGLE SHEETS DI href BAWAH INI -->
+        <a href="TEMPEL_LINK_GOOGLE_SHEETS_DI_SINI" class="btn btn-sheet" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i>
+          Data Sejarah
         </a>
       </div>
     </section>
 
-    <!-- Looker Studio -->
+    <!-- Dashboard Looker Studio -->
     <section class="card">
       <h2 class="section-title">Analisis Data</h2>
-      <div class="embed-box embed-looker" id="lookerBox"></div>
+      <div class="embed-box">
+        <!-- TEMPEL LINK EMBED LOOKER STUDIO DI src BAWAH INI -->
+        <iframe
+          src="TEMPEL_LINK_EMBED_LOOKER_DI_SINI"
+          title="Dashboard Sejarah Kelompok"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
       <span class="note">⚡ Data otomatis terupdate setiap 15 menit</span>
     </section>
 
   </main>
-
-  <script>
-    /* ==========================================================
-       ISI LINK DI BAWAH INI
-       - FORM_OPEN    : link Google Form untuk tombol "Isi Form Sejarah"
-       - SHEET_OPEN   : link Google Sheets untuk tombol "Lihat Data Sejarah"
-       - LOOKER_EMBED : Looker Studio > Bagikan > Sematkan laporan,
-                        salin isi src (.../embed/reporting/...)
-       ========================================================== */
-    const CONFIG = {
-      FORM_OPEN:    "",   // link Google Form (forms.gle/... atau .../viewform)
-      SHEET_OPEN:   "",   // link Google Sheets (.../edit?usp=sharing)
-      LOOKER_EMBED: ""    // link sematkan Looker Studio (.../embed/reporting/...)
-    };
-
-    function mount(boxId, src, title) {
-      const box = document.getElementById(boxId);
-      if (!src) {
-        box.innerHTML = '<p class="empty-msg">Link ' + title + ' belum diatur.</p>';
-        return;
-      }
-      const frame = document.createElement("iframe");
-      frame.src = src;
-      frame.title = title;
-      frame.loading = "lazy";
-      frame.setAttribute("allowfullscreen", "");
-      box.appendChild(frame);
-    }
-
-    function setLink(linkId, url) {
-      const a = document.getElementById(linkId);
-      if (!url) {
-        a.classList.add("disabled");
-        a.title = "Link belum diatur";
-        return;
-      }
-      a.href = url;
-    }
-
-    mount("lookerBox", CONFIG.LOOKER_EMBED, "Dashboard Sejarah Kelompok");
-
-    setLink("formLink", CONFIG.FORM_OPEN);
-    setLink("sheetLink", CONFIG.SHEET_OPEN);
-  </script>
 </body>
 </html>
