@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Kelompok - POKDAKAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0b2545;
+      --ocean: #13498a;
+      --teal: #14b8a6;
+      --coral: #ff7a59;
+      --sand: #fdf8f0;
+      --muted: #64748b;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--sand);
+      color: var(--navy);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid #e2eef2;
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .back-home:hover {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+      transform: translateX(-3px);
+    }
+
+    .card {
+      position: relative;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(11, 37, 69, 0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--teal), var(--ocean), var(--coral));
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--coral);
+      margin-top: 0.5rem;
+    }
+
+    .section-desc {
+      margin: 1rem 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .embed-box {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #e2eef2;
+      background: #f4f9fb;
+    }
+
+    .embed-box iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+
+    .embed-form iframe {
+      height: 850px;
+    }
+
+    .embed-sheet iframe {
+      height: 500px;
+    }
+
+    .embed-looker iframe {
+      height: 500px;
+    }
+
+    .empty-msg {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .open-link {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      background: var(--teal);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-link.alt {
+      background: var(--coral);
+    }
+
+    .open-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(20, 184, 166, 0.35);
+    }
+
+    .open-link.alt:hover {
+      box-shadow: 0 8px 18px rgba(255, 122, 89, 0.4);
+    }
+
+    .open-link.hidden {
+      display: none;
+    }
+
+    .note {
+      display: inline-block;
+      margin-top: 1rem;
+      margin-left: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: #effcf9;
+      color: #0f766e;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem 0.75rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border-radius: 20px;
+      }
+
+      .embed-form iframe {
+        height: 720px;
+      }
+
+      .embed-sheet iframe,
+      .embed-looker iframe {
+        height: 400px;
+      }
+
+      .note {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <a class="back-home" href="index.html">&larr; Kembali ke Beranda</a>
+
+    <!-- Google Form -->
+    <section class="card">
+      <h2 class="section-title">Form Sejarah Kelompok</h2>
+      <p class="section-desc">Isi formulir berikut untuk menambahkan atau memperbarui data sejarah kelompok.</p>
+      <div class="embed-box embed-form" id="formBox"></div>
+      <a class="open-link hidden" id="formLink" href="#" target="_blank" rel="noopener">Buka formulir di tab baru</a>
+    </section>
+
+    <!-- Google Sheets -->
+    <section class="card">
+      <h2 class="section-title">Data Sejarah Kelompok</h2>
+      <p class="section-desc">Rekap data sejarah kelompok yang tersimpan di Google Sheets.</p>
+      <div class="embed-box embed-sheet" id="sheetBox"></div>
+      <a class="open-link alt hidden" id="sheetLink" href="#" target="_blank" rel="noopener">Buka spreadsheet di tab baru</a>
+    </section>
+
+    <!-- Looker Studio -->
+    <section class="card">
+      <h2 class="section-title">Analisis Data</h2>
+      <div class="embed-box embed-looker" id="lookerBox"></div>
+      <span class="note">⚡ Data otomatis terupdate setiap 15 menit</span>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================
+       ISI LINK DI BAWAH INI
+       - FORM_EMBED   : Google Form > Kirim > <> Sematkan HTML > salin isi src
+                        (berbentuk .../viewform?embedded=true)
+       - FORM_OPEN    : link biasa form (forms.gle/... atau .../viewform)
+       - SHEET_EMBED  : Google Sheets > File > Bagikan > Publikasikan ke web
+                        > Sematkan, salin isi src (.../pubhtml?widget=true&headers=false)
+       - SHEET_OPEN   : link biasa spreadsheet (.../edit?usp=sharing)
+       - LOOKER_EMBED : Looker Studio > Bagikan > Sematkan laporan,
+                        salin isi src (.../embed/reporting/...)
+       ========================================================== */
+    const CONFIG = {
+      FORM_EMBED:   "",
+      FORM_OPEN:    "",
+      SHEET_EMBED:  "",
+      SHEET_OPEN:   "",
+      LOOKER_EMBED: ""
+    };
+
+    function mount(boxId, src, title) {
+      const box = document.getElementById(boxId);
+      if (!src) {
+        box.innerHTML = '<p class="empty-msg">Link ' + title + ' belum diatur.</p>';
+        return;
+      }
+      const frame = document.createElement("iframe");
+      frame.src = src;
+      frame.title = title;
+      frame.loading = "lazy";
+      frame.setAttribute("allowfullscreen", "");
+      box.appendChild(frame);
+    }
+
+    function setLink(linkId, url) {
+      if (!url) return;
+      const a = document.getElementById(linkId);
+      a.href = url;
+      a.classList.remove("hidden");
+    }
+
+    mount("formBox", CONFIG.FORM_EMBED, "Formulir Sejarah Kelompok");
+    mount("sheetBox", CONFIG.SHEET_EMBED, "Data Sejarah Kelompok");
+    mount("lookerBox", CONFIG.LOOKER_EMBED, "Dashboard Sejarah Kelompok");
+
+    setLink("formLink", CONFIG.FORM_OPEN);
+    setLink("sheetLink", CONFIG.SHEET_OPEN);
+  </script>
+</body>
+</html>
